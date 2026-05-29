@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpachino Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-glow: 0 0 10px #ffd700, 0 0 20px #ffd700, 0 0 30px #b8860b;
+            --white-glow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* تنسيق اسم المتجر الثابت الذهبي */
+        .store-title {
+            font-family: 'Cinzel', serif;
+            color: #ffd700;
+            text-shadow: var(--gold-glow);
+            font-size: 3rem;
+            text-align: center;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite ease-in-out;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: var(--gold-glow); transform: scale(1); }
+            50% { text-shadow: 0 0 20px #ffd700, 0 0 40px #ffd700; transform: scale(1.02); }
+        }
+
+        /* --- الواجهة الأولى --- */
+        .hero-section {
+            height: 100vh;
+            background: url('https://files.catbox.moe/1gh2li.jpeg') center center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            gap: 40px;
+        }
+
+        /* تأثير الحواف المضيئة اللي بتلف للأزرار والإنبوتس */
+        .glow-btn-container, .glow-input-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .glow-btn-container::before, .glow-input-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, #ffffff);
+            animation: rotateBorder 3s linear infinite;
+        }
+
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .glow-button {
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 6px;
+            z-index: 2;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            width: 100%;
+        }
+
+        /* تأثير الـ Flood لزرار شوب ناو */
+        .shop-now-btn.flooded {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 0 25px #fff;
+            color: #000;
+        }
+
+        /* --- الواجهة الثانية (المنتجات) --- */
+        .products-section {
+            min-height: 100vh;
+            background: url('https://files.catbox.moe/cjn974.jpeg') center center/cover no-repeat fixed;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr; /* ليتناسب مع الموبايل تماماً */
+            }
+        }
+
+        .product-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .empty-box {
+            width: 100%;
+            height: 250px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* --- قسم About Us الفاضي قالب تيمبليت --- */
+        .about-section {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about-box {
+            max-width: 800px;
+            margin: 30px auto 0 auto;
+            height: 150px;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- الواجهة الثالثة (صفحة الطلب) --- */
+        .checkout-section {
+            display: none; /* مخفية في البداية وتظهر عند الضغط على Add to cart */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 100;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+
+        .checkout-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(20, 20, 20, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #ffd700;
+            font-size: 0.95rem;
+        }
+
+        .glow-input-container {
+            width: 100%;
+        }
+
+        .glow-input-container input, .glow-input-container select {
+            width: 100%;
+            padding: 12px;
+            background: #111;
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            border-radius: 6px;
+            position: relative;
+            z-index: 2;
+            outline: none;
+        }
+
+        /* زرار الـ Checkout الدائري المصمت */
+        .final-checkout-btn {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px; /* دائري الشكل */
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px auto 0 auto;
+            display: inline-block;
+            width: fit-content; /* واخد الكلمة ومكفيها بس */
+        }
+
+        .final-checkout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .close-btn {
+            color: #fff;
+            background: none;
+            border: 1px solid #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="https://files.catbox.moe/dnbq8d.mp3" loop></audio>
+
+    <section class="hero-section" id="hero">
+        <h1 class="store-title">Alpachino Store</h1>
+        <div class="glow-btn-container">
+            <button class="glow-button shop-now-btn" onclick="startStore()">SHOP NOW</button>
+        </div>
+    </section>
+
+    <section class="products-section" id="shop-floor" style="display: none;">
+        <h1 class="store-title">Alpachino Store</h1>
+        
+        <div class="grid-container">
+            <div class="product-card">
+                <div class="empty-box">مربع منتج فارغ (Template)</div>
+                <div class="price-tag">Price: ........</div>
+                <div class="glow-btn-container">
+                    <button class="glow-button" onclick="openCheckout('المنتج الأول')">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="empty-box">مربع منتج فارغ (Template)</div>
+                <div class="price-tag">Price: ........</div>
+                <div class="glow-btn-container">
+                    <button class="glow-button" onclick="openCheckout('المنتج الثاني')">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="empty-box">مربع منتج فارغ (Template)</div>
+                <div class="price-tag">Price: ........</div>
+                <div class="glow-btn-container">
+                    <button class="glow-button" onclick="openCheckout('المنتج الثالث')">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="empty-box">مربع منتج فارغ (Template)</div>
+                <div class="price-tag">Price: ........</div>
+                <div class="glow-btn-container">
+                    <button class="glow-button" onclick="openCheckout('المنتج الرابع')">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="empty-box">مربع منتج فارغ (Template)</div>
+                <div class="price-tag">Price: ........</div>
+                <div class="glow-btn-container">
+                    <button class="glow-button" onclick="openCheckout('المنتج الخامس')">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="empty-box">مربع منتج فارغ (Template)</div>
+                <div class="price-tag">Price: ........</div>
+                <div class="glow-btn-container">
+                    <button class="glow-button" onclick="openCheckout('المنتج السادس')">Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about-floor" style="display: none;">
+        <h2 style="color: #ffd700; text-shadow: var(--gold-glow);">About Us</h2>
+        <div class="about-box">تفاصيل عن براند الباتشينو (خانات فارغة للتيمبليت)</div>
+    </section>
+
+    <section class="checkout-section" id="checkout-page">
+        <div class="checkout-container">
+            <button class="close-btn" onclick="closeCheckout()">✕ إغلاق</button>
+            <h2 style="text-align: center; color: #ffd700; text-shadow: var(--gold-glow);">إكمال طلبك</h2>
+            
+            <div class="product-card">
+                <div class="empty-box" style="height: 150px;">مربع صورة المنتج المطلوب فارغ</div>
+            </div>
+
+            <div class="form-group">
+                <label>الاسم بالكامل:</label>
+                <div class="glow-input-container">
+                    <input type="text" id="cust-name" placeholder="أدخل اسمك الثنائي أو الثلاثي">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>المحافظة:</label>
+                <div class="glow-input-container">
+                    <input type="text" id="cust-gov" placeholder="مثال: القاهرة، الإسكندرية...">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>العنوان بالتفصيل:</label>
+                <div class="glow-input-container">
+                    <input type="text" id="cust-address" placeholder="اسم الشارع، رقم العقار، الدور">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>رقم التليفون:</label>
+                <div class="glow-input-container">
+                    <input type="tel" id="cust-phone" placeholder="01xxxxxxxxx">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>المقاس (Size):</label>
+                <div class="glow-input-container">
+                    <select id="cust-size">
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="final-checkout-btn" onclick="sendToWhatsApp()">Checkout</button>
+        </div>
+    </section>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        let selectedProduct = "";
+
+        // تشغيل المتجر عند الضغط على SHOP NOW
+        function startStore() {
+            const shopBtn = document.querySelector('.shop-now-btn');
+            
+            // إضافة تأثير الفلود الأبيض
+            shopBtn.classList.add('flooded');
+            
+            // تشغيل الأغنية لوب
+            music.play().catch(error => console.log("بحاجة لتفاعل لتشغيل الصوت: ", error));
+
+            setTimeout(() => {
+                // إظهار المحتوى التاني وتفعيل السكرول
+                document.getElementById('shop-floor').style.display = 'flex';
+                document.getElementById('about-floor').style.display = 'block';
+                
+                // الانتقال الفوري السلس للواجهة الثانية
+                document.getElementById('shop-floor').scrollIntoView({ behavior: 'smooth' });
+            }, 400); // تأخير خفيف لرؤية تأثير الفلود بالعين
+        }
+
+        // فتح صفحة الطلب (الواجهة الثالثة)
+        function openCheckout(productName) {
+            selectedProduct = productName;
+            document.getElementById('checkout-page').style.display = 'block';
+        }
+
+        // إغلاق واجهة الطلب
+        function closeCheckout() {
+            document.getElementById('checkout-page').style.display = 'none';
+        }
+
+        // إرسال البيانات المجمعة مباشرة للواتساب
+        function sendToWhatsApp() {
+            const name = document.getElementById('cust-name').value.trim();
+            const gov = document.getElementById('cust-gov').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const size = document.getElementById('cust-size').value;
+            const whatsappNumber = "201206228922"; // كود مصر + الرقم المطلوبة
+
+            if(!name || !gov || !address || !phone) {
+                alert("يا برنس يرجى ملء كافة الخانات لإتمام الإرسال للعميل!");
+                return;
+            }
+
+            // صياغة الرسالة بشكل احترافي ومرتب تلقائياً للواتس
+            const textMessage = `*طلب جديد من Alpachino Store* 🛒%0A%0A`
+                              + `*المنتج:* ${selectedProduct} (قالب تيمبليت)%0A`
+                              + `*الاسم:* ${name}%0A`
+                              + `*المحافظة:* ${gov}%0A`
+                              + `*العنوان:* ${address}%0A`
+                              + `*رقم الهاتف:* ${phone}%0A`
+                              + `*المقاس المطلوبة:* ${size}`;
+
+            const whatsappURL = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${textMessage}`;
+            
+            // فتح الرابط وإرسال الداتا فوراً
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+  </html>
+  
